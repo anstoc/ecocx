@@ -64,6 +64,16 @@ run_experiment=function(design, xml_model_path, factor_set, model, ewe_link, out
         design[[hab_name]][design[[hab_name]]==hab_level] = filename
       }
     }
+
+    #Write relative PP ASC files and replace level name with path in design table
+    for(pp_level in names(factor_set$other_maps$rel_pp)) {
+      filename=paste0(out_folder,"/data/asc/","rel_pp","_",pp_level,".asc")
+        pp_values=factor_set$other_maps$rel_pp[[pp_level]]$values
+        write_asc(asc_header,pp_values,filename)
+        design[["rel_pp"]][design[["rel_pp"]]==pp_level] = filename
+
+    }
+
   }
 
   #create .json files

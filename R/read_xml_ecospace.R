@@ -48,6 +48,31 @@ get_ecospace_depthmap=function(xmldoc,scenario_name)
   depthmap
 }
 
+#' Load Ecospace primary production map from EIIXML
+#'
+#' @param xmldoc XML2 document.
+#' @param basemap The basemap (0 in water cells/the study area, NA elsewhere).
+#' @param scenario_name Name of the Ecospace scenario.
+#'
+#' @returns Object of class \code{EcospaceMap} containing information about the map (e.g., number of rows and columns) and primary production values.
+#' @noRd
+get_ecospace_relppmap=function(xmldoc,basemap,scenario_name)
+{
+  tab=get_tables_from_name(xmldoc,"EcospaceScenario")[[1]]
+  df=table_to_df(tab)
+  scen_id=df$ScenarioID[df$ScenarioName==scenario_name]
+
+  if(length(scen_id)==0) {stop(paste("Scenario not found. Options:",paste0(unique(df$ScenarioName),collapse=", ")))}
+
+  ppmap=list()
+  ppmap$name="RelPP"
+  ppmap$scenario=scenario_name
+  ppmap$nrow=as.numeric(df$Inrow[df$ScenarioID==scen_id])
+  ppmap$ncol=as.numeric(df$Incol[df$ScenarioID==scen_id])
+  ppmap$values=extract_map_data(df$RelPPMap[df$ScenarioName==scenario_name],basemap,mpa=T)
+  class(ppmap)="EcospaceMap"
+  ppmap
+}
 
 #' #' Load map of Ecospace study area from EIIXML
 #'

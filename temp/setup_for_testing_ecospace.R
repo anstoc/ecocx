@@ -54,6 +54,29 @@ df_cx_mc=get_ecospace_cx_biomass(cx_table_mc, m,relative=T)
 plot_ecosim_all_runs(df_cx_mc)
 
 
+### Try changing PP ###
+
+factor_set=new_ecospace_factor_set(m)
+summary(factor_set)
+
+## add PP +/i 20%
+h1=factor_set$other_maps$rel_pp$default$values
+h2=factor_set$other_maps$rel_pp$default$values
+h1=h1+runif(400)*10
+h2=h2+runif(400)*10
+
+factor_set=add_level_ecospace_relppmap(factor_set,"rand1",h1)
+factor_set=add_level_ecospace_relppmap(factor_set,"rand2",h2)
+
+#sample
+out_folder=paste0(tempdir(),"/ecospacetest")
+design_mc=sampler_random(factor_set,5)
+
+
+cx_table_mc=run_ecospace_experiment(design_mc,xmlfile,factor_set,m,ewe_link,out_folder,parallel=F)
+df_cx_mc=get_ecospace_cx_biomass(cx_table_mc, m,relative=T)
+plot_ecosim_all_runs(df_cx_mc)
+
 ### Try changing MPAs ###
 
 factor_set=new_ecospace_factor_set(m)

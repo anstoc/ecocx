@@ -46,6 +46,13 @@ new_ecospace_factor_set=function(m, default_name="default")
     factor_set$mpas[[names(m$ecospace$mpamaps)[i]]][[default_name]]$type="mpa"
   }
 
+  #RelPP
+  factor_set$other_maps=list()
+  factor_set$other_maps$rel_pp=list()
+  factor_set$other_maps$rel_pp[[default_name]]=m$ecospace$relppmap
+  factor_set$other_maps$rel_pp[[default_name]]$factor_value=1
+  factor_set$other_maps$rel_pp[[default_name]]$type="relpp"
+
   class(factor_set)="ecocx_factor_set"
   factor_set
 }
@@ -76,7 +83,7 @@ get_basemap_matrix=function(m)
 add_level_ecospace_map=function(factor_set,map_type,map_name,level_name,map_values,factor_value=NA)
 {
   #check if parameters are consistent with model information
-  if(!map_type %in% c("env_maps","habitats","mpas")) stop("Parameter map_type must be one of 'env_maps', 'habitat maps', 'mpas'.")
+  if(!map_type %in% c("env_maps","habitats","mpas","other_maps")) stop("Parameter map_type must be one of 'env_maps', 'habitat maps', 'mpas'.'other_maps.")
   if(!(map_name %in% names(factor_set[[map_type]]))) {stop(paste("Map",map_name,"not found in factor_set."))}
   if(level_name %in% names(factor_set[[map_type]][[map_name]])) {stop("A factor level with this name already exists. To avoid accidental overwriting, remove it with remove_level_ecospace_map(), then try again.")}
   if(!identical(dim(map_values),dim(factor_set[[map_type]][[map_name]][[1]]$values))) {stop("The x and y values must be a numeric vector with length 1200 (an Ecosim legacy).")}
@@ -133,5 +140,16 @@ add_level_ecospace_mpamap=function(factor_set,map_name,level_name,map_values,fac
   add_level_ecospace_map(factor_set,"mpas",map_name,level_name,map_values,factor_value)
 }
 
-
+#' Add a level to the relative primary production map in an Ecospace factor set.
+#'
+#' @param factor_set The factor set.
+#' @param level_name Name of the new level.
+#' @param map_values Values of the new map.
+#' @param factor_value Scalar value of the factor representing the magnitude of difference between levels.
+#'
+#' @returns A factor set including the new level for the map.
+add_level_ecospace_relppmap=function(factor_set,level_name,map_values,factor_value=NA)
+{
+  add_level_ecospace_map(factor_set,"other_maps","rel_pp",level_name,map_values,factor_value)
+}
 

@@ -75,6 +75,7 @@ load_model_from_xml=function(xmlfile, ecosim_scenario=NA, ecospace_scenario=NA)
     #scenario name is valid --> load maps
     m$ecospace$basemap=get_ecospace_basemap(xmldoc,ecospace_scenario)
     m$ecospace$depthmap=get_ecospace_depthmap(xmldoc,ecospace_scenario)
+    m$ecospace$relppmap=get_ecospace_relppmap(xmldoc,m$ecospace$basemap,ecospace_scenario)
     m$ecospace$envmaps=get_ecospace_envmaps(xmldoc,ecospace_scenario)
     m$ecospace$habmaps=get_ecospace_habmaps(xmldoc,ecospace_scenario)
     if("All" %in% names(m$ecospace$habmaps)) {m$ecospace$habmaps[["All"]]=NULL}

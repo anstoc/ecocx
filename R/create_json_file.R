@@ -150,6 +150,11 @@ create_json_changes_ecospace=function(x,design,factor_set)
   vix=length(v_changes)
   v_changes[vix+1]=paste0('      "ecosim.vulnerabilities.load": "',normalizePath(design$vulnerability[x],winslash='/'),'",')
 
+  #RelPP
+  vix=length(v_changes)
+  choice=normalizePath(design[["rel_pp"]][x],winslash='/')
+  v_changes[vix+1]=paste0('      "ecospace.relpp.load": "',choice,'",')
+
   # #MPAs
   vix=length(v_changes)
   for(i in 1:length(factor_set$mpas))
