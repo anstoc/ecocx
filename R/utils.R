@@ -181,5 +181,5 @@ write_asc=function(header,mat,filename)
 #' @export
 get_run_console_link=function()
 {
-  return("https://github.com/Official-EwE/Eii.Ecopath.Runner/releases/tag/v1.0.61")
+  return("https://github.com/Official-EwE/Eii.Ecopath.Runner/releases/tag/v1.0.63")
 }
