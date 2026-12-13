@@ -79,6 +79,8 @@ plot_ecosim_factor_levels=function(factor_set,name)
 #'
 #' Plots one line for each run and output (e.g., biomasses), color-coded by output. Inflexible and slow but fine for quick plotting of a few (<100) runs. For faster and more complex plotting, better use custom packages like \code{ggplot2}.
 #'
+#' Note that it uses only 10 unique colors, so if plotting more outputs, colors will be reused.
+#'
 #' @param df_cx Dataframe with experiment outputs. Must have at least 3 columns: \code{run_name}, \code{timestep}, and at least one column with model outputs (e.g., one column per group biomass).
 #' @param run_names Optional vector with names of the runs to plot. Must match run names in \code{df_cx}.
 #' @param timesteps Optional vector with timesteps to plot. Best to not skip timesteps; e.g., use \code{timesteps=1:100} to plot the first 100 timesteps only.
@@ -105,6 +107,10 @@ plot_ecosim_all_runs=function(df_cx,run_names=NA,timesteps=NA, outputs=NA)
       plot(df_cx[,3]~df_cx$timestep,col="white",xlab="Timestep",ylab="Output",
            ylim=c( min(as.matrix(df_cx[,3:ncol(df_cx)])),max(as.matrix(df_cx[,3:ncol(df_cx)])) ))
       cl=tol_colors()
+      if(length(cl)<max(col_ix)) {   #reuse colors
+        mult=ceiling(max(col_ix)/length(cl))+1
+        cl=rep(cl,mult)
+      }
 
       for(r in unique(df_cx$run_name))
       {

@@ -52,33 +52,21 @@ create_json_vector=function(x,cx_table,design,factor_set,model,ecospace)
 #' @returns Character vector where each element corresponds to a line in the .json file to be generated.
 create_json_configuration=function(xmlfile,model,ecospace)
 {
-  #if(is.na(model)) {model=load_model_from_xml(xmlfile)}
 
-  if(ecospace) {
-    ecosim_scen=model$ecosim$scenarios$ScenarioName[1] #TODO - reading Ecosim scenarios is needed
-    if(is.na(model$ecospace$scenario)) {stop("Trying to run Ecospace model, but the Ecospace scenario is invalid.")
-      } else {
-      ecospace_scen=model$ecospace$scenario
-    }
-  } else {   #Run Ecosim
-    ecospace_scen="0"
-    if(is.na(model$ecosim$scenario)) {
-        ecosim_scen=model$ecosim$scenarios$ScenarioName[1]} else {
-        #warning("Trying to run Ecosim model, but the Ecosim scenario is invalid. Using first scenario.")} else {
-      ecosim_scen=model$ecosim$scenarios$ScenarioID[model$ecosim$scenarios$ScenarioName==model$ecosim$scenario]
-    }
-  }
   v_configuration=character(10)
   v_configuration[1]="{"
   v_configuration[2]=" \"Configuration\": {"
   v_configuration[3]=paste0("    \"ModelFile\": \"",normalizePath(xmlfile,winslash="/"),"\",")
-  v_configuration[4]=paste0("    \"EcosimScenario\": \"",ecosim_scen,"\",")
-  v_configuration[5]=paste0("    \"EcosimTimeseries\": 0,")   #TODO
-  v_configuration[6]=paste0("    \"EcospaceScenario\": \"",ecospace_scen,"\",")
+  v_configuration[4]=paste0("    \"EcosimScenario\": \"",model$ecosim$scenario,"\",")
+  v_configuration[5]=paste0("    \"EcosimTimeseries\": 0,")
+  v_configuration[6]=paste0("    \"EcospaceScenario\": \"",model$ecospace$scenario,"\",")
   v_configuration[7]=paste0("    \"SaveWithHeader\": true,")
   v_configuration[8]=paste0("    \"ExtDataConfigFile\": \"\",")
   v_configuration[9]=paste0("    \"RunYears\": ",length(model$ecosim$fishing_effort[[1]]$values)/12)
   v_configuration[10]=paste0("  },")
+
+  #remove Ecospace scenario line if none specified
+  if(!ecospace | is.na(model$ecospace$scenario)) {v_configuration=v_configuration[-6]}
 
   v_configuration
 
@@ -93,7 +81,7 @@ create_json_ecosim_run=function(x,cx_table,design,factor_set)
   v_ecosim=character(3)
   v_ecosim[1]="  \"EcosimRun\": {"
   v_ecosim[2]="    \"SaveContentCSV\": [ \"Biomass\", \"Landings\", \"Catch\"],"
-  v_ecosim[3]="  \"SaveAnnual\": true,"
+  v_ecosim[3]="  \"SaveAnnual\": false,"
   v_changes=create_json_changes_ecosim(x,design,factor_set)
   c(v_ecosim,v_changes,"  }")
 }
@@ -106,7 +94,7 @@ create_json_ecospace_run=function(x,cx_table,design,factor_set)
 {
   v_ecospace=character(6)
   v_ecospace[1]="  \"EcospaceRun\": {"
-  v_ecospace[2]="  \"RunSpinupYears\": 10," #TODO
+  v_ecospace[2]="  \"RunSpinupYears\": 10,"
   v_ecospace[3]="  \"UseIBM\": true,"
   v_ecospace[4]="  \"SaveFirstYear\": 1,"   #TODO
   v_ecospace[5]="  \"SaveAnnual\": true,"
@@ -150,11 +138,6 @@ create_json_changes_ecospace=function(x,design,factor_set)
   vix=length(v_changes)
   v_changes[vix+1]=paste0('      "ecosim.vulnerabilities.load": "',normalizePath(design$vulnerability[x],winslash='/'),'",')
 
-  #RelPP
-  vix=length(v_changes)
-  choice=normalizePath(design[["rel_pp"]][x],winslash='/')
-  v_changes[vix+1]=paste0('      "ecospace.relpp.load": "',choice,'",')
-
   # #MPAs
   vix=length(v_changes)
   for(i in 1:length(factor_set$mpas))
@@ -181,6 +164,11 @@ create_json_changes_ecospace=function(x,design,factor_set)
     choice=normalizePath(design[[hab_name]][x],winslash='/')
     v_changes[vix+i]=paste0('      "ecospace.habitat[',hab_name,'].map.load": "',choice,'",')
   }
+
+  # RelPP map
+  vix=length(v_changes)
+  choice=normalizePath(design[["rel_pp"]][x],winslash='/')
+  v_changes[vix+1]=paste0('      "ecospace.relpp.load": "',choice,'",')
 
   vix=length(v_changes)
   v_changes[vix]=substr(v_changes[vix],1,nchar(v_changes[vix])-1)  #remove trailing comma at end of change lines
@@ -226,6 +214,7 @@ create_json_changes_ecosim=function(x,design,factor_set)
   {
     func=names(factor_set$forcing_functions)[[i]]
     choice=design[x,][[func]]
+    #ecosim_id=i #TODO reference by name once implemented
     ffname=factor_set$forcing_functions[[i]][[1]]$name
     values=factor_set$forcing_functions[[i]][[choice]]$values
     v_changes[4+length(factor_set$fishing_effort)+i]=paste0('      "ecosim.forcingfunction[',ffname,'].set": [ ',paste(as.character(values),collapse=", "),' ]')
@@ -238,7 +227,9 @@ create_json_changes_ecosim=function(x,design,factor_set)
   {
     shape=names(factor_set$shapes)[[i]]
     choice=design[x,][[shape]]
+    #ecosim_id=i #TODO reference by name once implemented
     values=factor_set$shapes[[i]][[choice]]$y
+    #seq_id=factor_set$shapes[[i]][[choice]]$seq
     shape_name=factor_set$shapes[[i]][[1]]$name
     if(factor_set$shapes[[i]][[choice]]$type=="envresponse") {
       str_start='      "ecosim.envresponsefunction['} else if(factor_set$shapes[[i]][[choice]]$type=="mediation") {
@@ -252,6 +243,8 @@ create_json_changes_ecosim=function(x,design,factor_set)
   ix=4+length(factor_set$fishing_effort)+length(factor_set$forcing_functions)+length(factor_set$shapes)
   v_changes[ix]=paste0(v_changes[ix],",")
   v_changes[ix+1]=paste0('      "ecosim.vulnerabilities.load": "',normalizePath(design$vulnerability[x],winslash='/'),'"')
+  #v_changes[ix+1]=paste0('      "ecosim.vulnerabilities.load": "',normalizePath(paste0(tempdir(),"/data/anchbay.csv"),winslash='/'),'"')
+  #v_changes[ix+1]='      "ecosim.vulnerabilities.fill": 2'
   v_changes[ix+2]='      }'
   v_changes[ix+3]='    }'
   v_changes[ix+4]='  ]'
