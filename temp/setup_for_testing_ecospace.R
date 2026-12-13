@@ -13,7 +13,6 @@ design_mc=sampler_random(factor_set,5)
 cx_table_mc=run_ecospace_experiment(design_mc,xmlfile,factor_set,m,ewe_link,out_folder,parallel=F)
 
 df_cx_mc=get_ecospace_cx_biomass(cx_table_mc, m,relative=T)
-#View(df_cx_mc)
 
 plot_ecosim_all_runs(df_cx_mc)
 
@@ -107,7 +106,7 @@ factor_set=new_ecospace_factor_set(m)
 h=factor_set$env_maps$Temperature$default$values+2
 factor_set=add_level_ecospace_envmap(factor_set,"Temperature","plus2",h)
 design_mc=sampler_random(factor_set,5)
-cx_table_mc=run_ecospace_experiment(design_mc,xmlfile,factor_set,m,ewe_link,out_folder,parallel=F)
+cx_table_mc=run_ecospace_experiment(design_mc,xmlfile,factor_set,m,ewe_link,out_folder,parallel=T)
 df_cx_mc=get_ecospace_cx_biomass(cx_table_mc, m,relative=T)
 plot_ecosim_all_runs(df_cx_mc)
 
@@ -116,7 +115,7 @@ factor_set=new_ecospace_factor_set(m)
 h=factor_set$habitats$Rocky$default$values*0.1
 factor_set=add_level_ecospace_habmap(factor_set,"Rocky","loss90",h)
 design_mc=sampler_random(factor_set,5)
-cx_table_mc=run_ecospace_experiment(design_mc,xmlfile,factor_set,m,ewe_link,out_folder,parallel=F)
+cx_table_mc=run_ecospace_experiment(design_mc,xmlfile,factor_set,m,ewe_link,out_folder,parallel=T)
 df_cx_mc=get_ecospace_cx_biomass(cx_table_mc, m,relative=T)
 plot_ecosim_all_runs(df_cx_mc)
 

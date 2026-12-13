@@ -32,7 +32,17 @@ load_model_from_xml=function(xmlfile, ecosim_scenario=NA, ecospace_scenario=NA)
   m$ecosim$groupIDs=get_ecosim_groupIDs(xmldoc)
   m$ecosim$scenarios=get_ecosim_scenarios(xmldoc)
 
-  if(nrow(m$ecosim$scenarios)>1) {stop("Reading models with multiple Ecsoim scenarios is currently not supported. Please provide a copy of your model with only one scenario.")}
+  #handle multiple scenarios
+  if(nrow(m$ecosim$scenarios)>0) {
+    if(nrow(m$ecosim$scenarios)>1 & is.na(ecosim_scenario)) {
+      stop(paste("Parameter 'ecosim_scenario' is required for models with multiple scenarios. Options:",
+                 paste(m$ecosim$scenarios$ScenarioName,collapse="; ")))
+    } else if(is.na(ecosim_scenario) & nrow(m$ecosim$scenarios)==1) {
+      ecosim_scenario=m$ecosim$scenarios$ScenarioName[1]
+    } else if(!(ecosim_scenario %in% m$ecosim$scenarios$ScenarioName)) {
+      stop(paste("Scenario not found. Options:",
+                 paste(m$ecosim$scenarios$ScenarioName,collapse="; ")))}}
+  m$ecosim$scenario=ecosim_scenario
 
   m$ecosim$vulnerabilities=get_vulnerability_matrix(xmldoc,m$ecopath$basic_estimates)
   m$ecosim$timeseries=get_time_series(xmldoc,m$ecopath$basic_estimates ,m$ecopath$fleets)
@@ -61,7 +71,8 @@ load_model_from_xml=function(xmlfile, ecosim_scenario=NA, ecospace_scenario=NA)
 
   m$ecospace=list()
   m$ecospace$scenarios=get_ecospace_scenarios(xmldoc)
-  m$ecospace$scenario=ecospace_scenario
+  m$ecospace$scenario=NA
+
   #handle multiple scenarios
   if(nrow(m$ecospace$scenarios)>0) {
     if(nrow(m$ecospace$scenarios)>1 & is.na(ecospace_scenario)) {
@@ -72,6 +83,7 @@ load_model_from_xml=function(xmlfile, ecosim_scenario=NA, ecospace_scenario=NA)
     } else if(!(ecospace_scenario %in% m$ecospace$scenarios$ScenarioName)) {
       stop(paste("Scenario not found. Options:",
                  paste(m$ecospace$scenarios$ScenarioName,collapse="; ")))}
+    m$ecospace$scenario=ecospace_scenario
     #scenario name is valid --> load maps
     m$ecospace$basemap=get_ecospace_basemap(xmldoc,ecospace_scenario)
     m$ecospace$depthmap=get_ecospace_depthmap(xmldoc,ecospace_scenario)

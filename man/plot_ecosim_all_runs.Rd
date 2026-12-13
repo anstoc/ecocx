@@ -18,3 +18,6 @@ plot_ecosim_all_runs(df_cx, run_names = NA, timesteps = NA, outputs = NA)
 \description{
 Plots one line for each run and output (e.g., biomasses), color-coded by output. Inflexible and slow but fine for quick plotting of a few (<100) runs. For faster and more complex plotting, better use custom packages like \code{ggplot2}.
 }
+\details{
+Note that it uses only 10 unique colors, so if plotting more outputs, colors will be reused.
+}

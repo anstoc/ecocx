@@ -4,20 +4,16 @@
 \alias{get_asc_header}
 \title{Obtain header for writing an ASC file for Ecospace}
 \usage{
-get_asc_header(xmlfile, ewe_link, ecospace_scenario, nodata_value = NA)
+get_asc_header(model, nodata_value = -9999)
 }
 \arguments{
-\item{xmlfile}{The EIIXML file describing the model.}
+\item{model}{The model loaded from EIIXML.}
 
-\item{ecospace_scenario}{Name of the Ecospace scenario.}
-
-\item{nodata_value}{No-data value. If NA, use EwE default.}
-
-\item{ewe_linkLink}{to run console.}
+\item{nodata_value}{Value for "no data". Must be numeric.}
 }
 \value{
-Header for writing an ASC file for this model with 6 lines.
+Header for writing an ASC file for this model with 6 lines. Currently, only number of columns are set correctly
 }
 \description{
-Runs the provided Ecospace model once and takes the header from its exported results.
+TODO: Currently sets corner coordinates to zero and cell size to one.
 }
