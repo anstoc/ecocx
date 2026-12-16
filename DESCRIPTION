@@ -1,7 +1,7 @@
 Package: ecocx
 Type: Package
 Title: Computational experiments with Ecosim and Ecospace
-Version: 0.9.04
+Version: 0.9.05
 Authors@R: c(
     person(
       "Stock", "Andy",

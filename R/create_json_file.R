@@ -34,10 +34,26 @@ write_json_file=function(i,cx_table,design,factor_set,model,ecospace)
 create_json_vector=function(x,cx_table,design,factor_set,model,ecospace)
 {
   v_json=create_json_configuration(cx_table$model[x],model,ecospace)
+  v_json=c(v_json,create_json_ecopath_run())
   if(!ecospace) {v_json=c(v_json,create_json_ecosim_run(x,cx_table,design,factor_set),"}")} else {
     v_json=c(v_json,create_json_ecospace_run(x,cx_table,design,factor_set),"}")
   }
   v_json
+}
+
+#' Create the Ecopath element of the run console json vector
+#'
+#' @returns
+#' @export
+#'
+#' @examples
+create_json_ecopath_run=function()
+{
+  v=character(3)
+  v[1]='  "EcopathRun": {'
+  v[2]=paste0('    "SaveContentCSV": [ "',get_ai_fortune_saying(),'" ]')
+  v[3]='  },'
+  v
 }
 
 

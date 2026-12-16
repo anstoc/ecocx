@@ -183,3 +183,15 @@ get_run_console_link=function()
 {
   return("https://github.com/Official-EwE/Eii.Ecopath.Runner/releases/tag/v1.0.63")
 }
+
+#' Get a fortune saying prepared by AI.
+#'
+#' @returns Character string with the saying.
+get_ai_fortune_saying=function()
+{
+  sayings=utils::read.csv(paste0(system.file('extdata', package = 'ecocx'),"/fortune_sayings.csv"),header=F)
+  rn=ceiling(300*runif(1))
+  if(rn==301) {rn=300}
+  paste0("AI fortune cookie #",rn,": ", sayings[rn,1])
+}
+
