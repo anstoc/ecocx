@@ -100,4 +100,44 @@
   Date="20:07 Sunday, November 29, 2026">
   <Message>Model closed</Message>
 </Log_Message>
+<Session_Started
+  Date="12:17 Thursday, December 17, 2026">
+  <Model>anchbay_ecospace</Model>
+  <LogFile>C:\Users\ANC\OneDrive - NIVA\Projects\2025\2025CLIMAX\WP1\RPackage\ecocx\inst\extdata\anchbay_ecospace_log.xml</LogFile>
+  <Is64BitExe>True</Is64BitExe>
+  <CultureOS>English (United States)</CultureOS>
+  <CultureUI>English (United States)</CultureUI>
+  <DecimalSeparator>.</DecimalSeparator>
+</Session_Started>
+<Information_Message
+  Date="12:17 Thursday, December 17, 2026">
+  <Message>Ecopath model 'C:\Users\ANC\OneDrive - NIVA\Projects\2025\2025CLIMAX\WP1\RPackage\ecocx\inst\extdata\anchbay_ecospace.eweaccdb' loaded.</Message>
+  <Message_Type>DataAddedOrRemoved</Message_Type>
+  <Message_Source>Ecopath</Message_Source>
+  <Message_DataType>NotSet</Message_DataType>
+</Information_Message>
+<Log_Message
+  Date="12:18 Thursday, December 17, 2026">
+  <Message>Ecotracer scenario closed</Message>
+</Log_Message>
+<Log_Message
+  Date="12:18 Thursday, December 17, 2026">
+  <Message>Ecospace scenario closed</Message>
+</Log_Message>
+<Log_Message
+  Date="12:18 Thursday, December 17, 2026">
+  <Message>Ecospace scenario closed</Message>
+</Log_Message>
+<Log_Message
+  Date="12:18 Thursday, December 17, 2026">
+  <Message>Ecotracer scenario closed</Message>
+</Log_Message>
+<Log_Message
+  Date="12:18 Thursday, December 17, 2026">
+  <Message>Ecosim scenario closed</Message>
+</Log_Message>
+<Log_Message
+  Date="12:18 Thursday, December 17, 2026">
+  <Message>Model closed</Message>
+</Log_Message>
 </doc>

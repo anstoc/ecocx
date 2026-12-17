@@ -17,7 +17,6 @@ df_cx_mc=get_ecospace_cx_biomass(cx_table_mc, m,relative=T)
 plot_ecosim_all_runs(df_cx_mc)
 
 
-
 ### Try changing fishing effort
 #Fishing fleets
 #Sealers
