@@ -48,7 +48,7 @@ test_that("Reading biomass time series from a single Ecospace run works", {
  folder=paste0(system.file('extdata', package = 'ecocx'),"/ex_outputs_spatial/R0001_0000/R0001_0000/BayOfAnchovies/asc/")
  ts=get_ecospace_run_biomass(folder,model=m)
  expect_equal(dim(ts),c(41,11))
- expect_lt(abs(ts$Whiting[ts$timestep==397]-0.9862458),0.0001)
+ expect_lt(abs(ts$Whiting[ts$timestep==397]-1.81014),0.0001)
 
 })
 

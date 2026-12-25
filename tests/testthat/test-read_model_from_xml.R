@@ -30,3 +30,13 @@ test_that("Reading example Ecospace model from XML works", {
   expect_equal(dim(m$ecospace$depthmap$values),c(20,20))
   expect_equal(sum(!is.na(m$ecospace$basemap$values)),313)
 })
+
+test_that("Reading Ecosampler samples works", {
+  m=load_model_from_xml(paste0(system.file('extdata', package = 'ecocx'),"/anchovy_bay_ecosim_ecosampler_ex.eiixml"),ecospace_scenario="BayOfAnchovies")
+  expect_false(is.null(m$ecosampler))
+  expect_equal(length(m$ecosampler),3)
+  expect_equal(dim(m$ecosampler$groups),c(550,10))
+  expect_equal(dim(m$ecosampler$diet),c(1450,6))
+  expect_equal(dim(m$ecosampler$catch),c(350,7))
+  expect_equal(unique(m$ecosampler$groups$SampleID),as.character(1:50))
+})

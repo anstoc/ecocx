@@ -209,10 +209,6 @@ get_ecospace_run_biomass=function(folder, model, groups=NA)
       }
     }
 
-  if(relative) {for(i in 2:ncol(df)) {
-    df[,i]=df[,i]/df[1,i]}
-  }
-
   df$timestep=as.numeric(df$timestep)
 
   df

@@ -43,10 +43,8 @@ create_json_vector=function(x,cx_table,design,factor_set,model,ecospace)
 
 #' Create the Ecopath element of the run console json vector
 #'
-#' @returns
+#' @returns Character vector with three elements, each a line for setting up an EcopathRun.
 #' @export
-#'
-#' @examples
 create_json_ecopath_run=function()
 {
   v=character(3)

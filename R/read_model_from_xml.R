@@ -94,6 +94,9 @@ load_model_from_xml=function(xmlfile, ecosim_scenario=NA, ecospace_scenario=NA)
     m$ecospace$mpamaps=get_ecospace_mpamaps(xmldoc,ecospace_scenario)
   }
 
+  #load samples - will be an empty list if none recorded
+  m$ecosampler=get_ecosampler_samples(xmldoc,m$ecopath$basic_estimates,m$ecopath$fleets)
+
   m
 }
 

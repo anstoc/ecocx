@@ -8,7 +8,7 @@ read_eiixml=function(in_file)
 }
 
 #' Get tables in an opened XML file that have one of the provided names according to their attribute 'Name'.
-#' @param xmldoc XML2 object pointing to a node.
+#' @param xmldoc XML2 document pointing to a node.
 #' @param tablenames description
 #' @returns List containing XML2 objects pointing to the nodes that are tables and have one of the names provided.
 #' @noRd
